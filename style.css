@@ -1,0 +1,299 @@
+/* ============================================================
+   CARA MENGGANTI ISI (untuk yang bikin kejutan ini):
+   1. Buka js/script.js, cari objek "CONFIG" di bagian atas.
+   2. Ganti nama, ucapan-ucapan, pesan amplop, pesan rahasia game,
+      dan daftar foto sesuai orang yang mau dikasih kejutan.
+   3. Untuk foto: taruh file gambar di folder /images, lalu isi
+      path-nya di CONFIG.photos (lihat contoh di script.js).
+   ============================================================ */
+
+:root{
+  --pink: #FF6FA5;
+  --pink-soft: #FFD1E3;
+  --yellow: #FFD93D;
+  --purple: #B57EDC;
+  --sky: #6EC6FF;
+  --cream: #FFF8F0;
+  --plum: #4A2545;
+  --mint: #7CE7C4;
+  --shadow: rgba(74,37,69,0.18);
+  --radius: 22px;
+}
+
+*{box-sizing:border-box; -webkit-tap-highlight-color: transparent;}
+html,body{height:100%;}
+body{
+  margin:0;
+  font-family:'Quicksand', sans-serif;
+  color:var(--plum);
+  background:
+    radial-gradient(circle at 15% 20%, #FFE9B8 0%, transparent 40%),
+    radial-gradient(circle at 85% 15%, #FFD1E3 0%, transparent 45%),
+    radial-gradient(circle at 50% 90%, #C9F0E4 0%, transparent 45%),
+    linear-gradient(160deg, var(--cream), #FFF1E0 60%, #FFE6F0 100%);
+  overflow:hidden;
+  height:100vh;
+  height:100dvh;
+}
+h1,h2,h3{font-family:'Baloo 2', cursive; margin:0;}
+
+/* floating background shapes */
+.bg-decor{position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden;}
+.bg-decor span{
+  position:absolute; font-size:2rem; opacity:.35; animation: float 9s ease-in-out infinite;
+}
+@keyframes float{
+  0%,100%{ transform: translateY(0) rotate(0deg); }
+  50%{ transform: translateY(-26px) rotate(12deg); }
+}
+
+.app{
+  position:relative; z-index:1;
+  height:100vh; height:100dvh;
+  display:flex; flex-direction:column;
+}
+
+.pages{
+  flex:1; position:relative; overflow:hidden;
+}
+
+/* Setiap halaman selalu di-center, baik secara vertikal maupun horizontal,
+   dan tetap center walaupun dibuka di layar lebar (desktop). */
+.page{
+  position:absolute; inset:0;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding: 28px 20px 100px;
+  opacity:0; visibility:hidden;
+  transform: translateX(40px) scale(.97);
+  transition: opacity .5s ease, transform .55s cubic-bezier(.2,.8,.25,1), visibility .5s;
+  text-align:center;
+  overflow-y:auto;
+}
+.page.active{
+  opacity:1; visibility:visible; transform:translateX(0) scale(1);
+  position:relative;
+}
+.page.leaving-left{ transform: translateX(-40px) scale(.97); }
+
+/* pembungkus konten supaya tetap rapi & center di layar lebar */
+.page-content{
+  width:100%;
+  max-width:420px;
+  margin:0 auto;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+.eyebrow{
+  font-family:'Baloo 2', cursive;
+  font-weight:700;
+  letter-spacing:.08em;
+  color:var(--pink);
+  background:#fff;
+  border:2px solid var(--pink-soft);
+  padding:5px 16px;
+  border-radius:999px;
+  font-size:.78rem;
+  margin-bottom:14px;
+  box-shadow: 0 4px 0 var(--pink-soft);
+}
+
+/* ---------- nav dots ---------- */
+.nav-bar{
+  position:relative; z-index:5;
+  display:flex; align-items:center; justify-content:center; gap:10px;
+  padding: 14px 10px calc(14px + env(safe-area-inset-bottom));
+  background: rgba(255,255,255,.65);
+  backdrop-filter: blur(10px);
+  border-top: 2px dashed var(--pink-soft);
+}
+.dot{
+  width:11px; height:11px; border-radius:50%;
+  background: #fff; border:2px solid var(--purple);
+  cursor:pointer; transition: all .3s ease;
+}
+.dot.active{ background:var(--purple); transform:scale(1.3); }
+
+.arrow-btn{
+  position:fixed; top:50%; transform:translateY(-50%);
+  z-index:6; width:46px; height:46px; border-radius:50%;
+  border:none; background:#fff; box-shadow:0 6px 16px var(--shadow);
+  font-size:1.3rem; color:var(--purple); cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+  transition: transform .15s ease;
+}
+.arrow-btn:active{ transform: translateY(-50%) scale(.9); }
+.arrow-left{ left:10px; }
+.arrow-right{ right:10px; }
+.arrow-btn:disabled{ opacity:.25; pointer-events:none; }
+
+/* ---------- buttons ---------- */
+.btn{
+  font-family:'Baloo 2', cursive;
+  font-weight:700; font-size:1rem;
+  border:none; cursor:pointer;
+  padding:14px 30px;
+  border-radius:999px;
+  color:#fff;
+  background: linear-gradient(135deg, var(--pink), var(--purple));
+  box-shadow: 0 6px 0 #B5548C;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.btn:active{ transform: translateY(4px); box-shadow: 0 2px 0 #B5548C; }
+.btn.secondary{
+  background:#fff; color:var(--purple); box-shadow:0 6px 0 var(--pink-soft);
+  border:2px solid var(--pink-soft);
+}
+
+/* ============ PAGE 1 : COVER ============ */
+.cover-title{
+  font-size: clamp(2.1rem, 9vw, 3.4rem);
+  line-height:1.05;
+  background: linear-gradient(90deg, var(--pink), var(--purple) 60%, var(--sky));
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  margin-bottom:8px;
+}
+.cover-sub{ font-size:1.05rem; max-width:320px; margin: 6px auto 26px; color:#6b4560;}
+.balloon-emoji{ font-size:3rem; margin-bottom:10px; display:inline-block; animation: float 4s ease-in-out infinite;}
+
+/* ============ PAGE 2 : UCAPAN (carousel kartu) ============ */
+.card-stack{ width:min(320px,86vw); position:relative; height:280px; margin: 10px auto 20px;}
+.wish-card{
+  position:absolute; inset:0;
+  background:#fff; border-radius:var(--radius);
+  padding:26px 22px; display:flex; flex-direction:column; justify-content:center;
+  box-shadow: 0 14px 30px var(--shadow);
+  border:3px solid var(--pink-soft);
+  opacity:0; transform: scale(.9) rotate(0deg); transition: all .4s ease; pointer-events:none;
+}
+.wish-card.show{ opacity:1; transform:scale(1); pointer-events:auto; }
+.wish-card p{ font-size:1.05rem; line-height:1.5; margin:0; color:var(--plum); }
+.wish-card .quote-mark{ font-size:2.4rem; color:var(--pink); font-family:'Baloo 2',cursive; line-height:.5;}
+.card-dots{ display:flex; gap:6px; margin-bottom:10px; justify-content:center;}
+.card-dots span{ width:7px;height:7px;border-radius:50%; background:var(--pink-soft);}
+.card-dots span.on{ background:var(--pink); }
+.mini-nav{ display:flex; gap:14px; margin-top:6px; justify-content:center;}
+.mini-btn{
+  width:42px;height:42px;border-radius:50%; border:2px solid var(--pink-soft); background:#fff;
+  color:var(--purple); font-size:1.1rem; cursor:pointer;
+}
+
+/* ============ PAGE 3 : AMPLOP (diperbesar) ============ */
+.envelope-wrap{ perspective:1200px; margin: 6px auto 22px; display:flex; justify-content:center; }
+.envelope{
+  width:min(340px,88vw); height:260px; position:relative; cursor:pointer;
+}
+.envelope-back{
+  position:absolute; inset:0; background: linear-gradient(160deg,#fff,#FFEFF6);
+  border-radius:16px; box-shadow:0 14px 26px var(--shadow); border:3px solid var(--pink-soft);
+  overflow:hidden;
+}
+.envelope-flap{
+  position:absolute; top:0; left:0; width:100%; height:120px;
+  background: linear-gradient(160deg, var(--pink), #FF9DC0);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin:top; transition: transform .7s cubic-bezier(.3,.9,.3,1);
+  z-index:3;
+}
+.envelope.open .envelope-flap{ transform: rotateX(180deg); }
+.wax{
+  position:absolute; top:82px; left:50%; transform:translateX(-50%);
+  width:42px; height:42px; border-radius:50%;
+  background: radial-gradient(circle at 35% 30%, #ff8fb3, var(--pink) 70%);
+  display:flex; align-items:center; justify-content:center; color:#fff; font-size:1.2rem;
+  box-shadow: 0 4px 8px rgba(0,0,0,.25); z-index:4; transition: opacity .3s ease, transform .3s ease;
+}
+.envelope.open .wax{ opacity:0; transform:translateX(-50%) scale(.4); }
+.letter{
+  position:absolute; left:10px; right:10px; bottom:8px; top:54px;
+  background:#fff; border-radius:12px; padding:18px 16px; font-size:.9rem; line-height:1.55;
+  box-shadow: 0 4px 10px rgba(0,0,0,.08);
+  transform: translateY(20px); opacity:0; transition: all .6s ease .25s; z-index:2;
+  overflow-y:auto; text-align:left;
+}
+.envelope.open .letter{ transform: translateY(-14px); opacity:1; }
+.hint-text{ color:#9a7a90; font-size:.85rem; margin-top:6px;}
+.stickers{ display:flex; gap:10px; justify-content:center; margin-top:18px; font-size:1.7rem; flex-wrap:wrap; max-width:280px;}
+.stickers span{ opacity:0; transform:scale(0) rotate(-40deg); transition: all .45s cubic-bezier(.3,1.6,.4,1); }
+.stickers span.pop{ opacity:1; transform:scale(1) rotate(0deg); }
+
+/* ============ PAGE 4 : GALERI FOTO (tampil langsung, tanpa upload) ============ */
+.gallery-grid{
+  display:grid; grid-template-columns: repeat(2, 1fr); gap:16px;
+  width:min(340px,88vw); margin: 6px auto 10px;
+  justify-items:center;
+}
+.polaroid{
+  background:#fff; border-radius:10px; padding:8px 8px 20px;
+  box-shadow: 0 10px 20px var(--shadow);
+  transform: rotate(var(--r,0deg));
+  position:relative; width:100%;
+}
+.polaroid:nth-child(1){ --r:-4deg; }
+.polaroid:nth-child(2){ --r:3deg; }
+.polaroid:nth-child(3){ --r:2deg; }
+.polaroid:nth-child(4){ --r:-3deg; }
+.polaroid .frame{
+  aspect-ratio:1/1; border-radius:6px; background: linear-gradient(135deg,#FFEAF3,#FFF3D6);
+  display:flex; align-items:center; justify-content:center; font-size:1.8rem; overflow:hidden;
+  color:var(--pink);
+}
+.polaroid .frame img{ width:100%; height:100%; object-fit:cover; display:block; }
+.polaroid .cap{ text-align:center; font-size:.72rem; color:#8a6b80; margin-top:6px; font-family:'Baloo 2',cursive;}
+
+/* ============ PAGE 5 : GAME BALON ============ */
+.balloon-field{
+  position:relative; width:min(340px,90vw); height:340px; margin:6px auto 8px;
+  overflow:hidden; /* balon tidak akan menutupi judul / teks di luar area ini */
+}
+.balloon{
+  position:absolute; bottom:-40px; width:56px; height:70px; border-radius:50% 50% 50% 50%/58% 58% 42% 42%;
+  display:flex; align-items:center; justify-content:center; color:#fff; font-family:'Baloo 2',cursive;
+  font-weight:700; font-size:1.15rem; cursor:pointer; box-shadow: inset -6px -6px 12px rgba(0,0,0,.12);
+  animation: rise linear forwards;
+  user-select:none;
+}
+.balloon::after{
+  content:''; position:absolute; bottom:-14px; left:50%; width:2px; height:16px; background:#c9a8bd; transform:translateX(-50%);
+}
+@keyframes rise{
+  from{ transform: translateY(0); }
+  to{ transform: translateY(-320px); }
+}
+.balloon.popped{ animation: pop .3s forwards; pointer-events:none; }
+@keyframes pop{ to{ transform: scale(1.6); opacity:0; } }
+.secret-box{
+  min-height:52px; width:min(340px,90vw); background:#fff; border-radius:16px; border:2px dashed var(--purple);
+  display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:6px; padding:12px;
+  font-family:'Baloo 2',cursive; color:var(--purple); font-size:1.15rem; margin:10px auto 0;
+}
+.secret-box .ltr{ min-width:16px; border-bottom:3px solid var(--pink-soft); }
+.game-progress{ font-size:.85rem; color:#8a6b80; margin-top:8px; }
+
+/* ============ PAGE 6 : WISH FORM ============ */
+.wish-form{ width:min(340px,90vw); margin:0 auto; }
+textarea{
+  width:100%; min-height:110px; border-radius:16px; border:2px solid var(--pink-soft);
+  padding:14px; font-family:'Quicksand',sans-serif; font-size:1rem; resize:vertical;
+  background:#fff; color:var(--plum);
+}
+textarea:focus{ outline:2px solid var(--purple); }
+.notes-wall{
+  width:min(340px,90vw); display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin:16px auto 0; max-height:180px; overflow-y:auto; padding:4px;
+}
+.note{
+  background: var(--yellow); color:#5b4300; font-size:.82rem; padding:10px 12px; border-radius:8px;
+  width:120px; box-shadow:0 6px 10px rgba(0,0,0,.1); transform:rotate(var(--r2,-2deg)); text-align:left;
+}
+.note:nth-child(2n){ background:var(--mint); color:#12523c; --r2:2deg; }
+.note:nth-child(3n){ background:var(--pink-soft); color:#7a2a4d; --r2:-1deg; }
+.form-msg{ font-size:.85rem; color:var(--pink); min-height:18px; margin-top:6px; font-family:'Baloo 2',cursive;}
+
+/* confetti */
+#confetti-canvas{ position:fixed; inset:0; pointer-events:none; z-index:50; }
+
+@media (max-width:360px){
+  .cover-title{ font-size:1.9rem; }
+  .envelope{ height:230px; }
+}

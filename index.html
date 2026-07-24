@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Selamat Ulang Tahun 🎉</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+<div class="bg-decor" id="bgDecor"></div>
+
+<div class="app">
+  <button class="arrow-btn arrow-left" id="prevBtn" aria-label="Sebelumnya">‹</button>
+  <button class="arrow-btn arrow-right" id="nextBtn" aria-label="Berikutnya">›</button>
+
+  <div class="pages" id="pages">
+
+    <!-- PAGE 1: COVER -->
+    <section class="page" data-page="0">
+      <div class="page-content">
+        <div class="balloon-emoji">🎈🎂🎈</div>
+        <div class="eyebrow">SEBUAH KEJUTAN KECIL</div>
+        <h1 class="cover-title" id="coverTitle">Buat Kamu,<br>yang Ulang Tahun!</h1>
+        <p class="cover-sub">Ada beberapa halaman spesial yang sudah ku siapkan buat kamu. Yuk dibuka pelan-pelan eheheh pelan pelan aja bukanyyaa yaa 🤤~</p>
+        <button class="btn" id="startBtn">Buka Kejutannya 🎁</button>
+      </div>
+    </section>
+
+    <!-- PAGE 2: UCAPAN -->
+    <section class="page" data-page="1">
+      <div class="page-content">
+        <div class="eyebrow">HALAMAN UCAPAN</div>
+        <h2 style="font-size:1.5rem; margin-bottom:14px;">Sepatah Dua Patah Kata</h2>
+        <div class="card-stack" id="cardStack"></div>
+        <div class="card-dots" id="cardDots"></div>
+        <div class="mini-nav">
+          <button class="mini-btn" id="cardPrev">‹</button>
+          <button class="mini-btn" id="cardNext">›</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: AMPLOP -->
+    <section class="page" data-page="2">
+      <div class="page-content">
+        <div class="eyebrow">HALAMAN AMPLOP</div>
+        <h2 style="font-size:1.5rem; margin-bottom:6px;">Ada Surat Buat Kamu</h2>
+        <p class="hint-text">Ketuk amplopnya untuk membuka ✨</p>
+        <div class="envelope-wrap">
+          <div class="envelope" id="envelope">
+            <div class="envelope-back">
+              <div class="letter" id="letterText"></div>
+            </div>
+            <div class="envelope-flap"></div>
+            <div class="wax">💌</div>
+          </div>
+        </div>
+        <div class="stickers" id="stickerRow"></div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: GALERI (foto langsung tampil, tanpa tombol upload) -->
+    <section class="page" data-page="3">
+      <div class="page-content">
+        <div class="eyebrow">HALAMAN KENANGAN</div>
+        <h2 style="font-size:1.5rem; margin-bottom:6px;">Galeri Foto</h2>
+        <p class="hint-text" style="margin-bottom:10px;">poto poto coocuit ✨</p>
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <!-- PAGE 5: GAME -->
+    <section class="page" data-page="4">
+      <div class="page-content">
+        <div class="eyebrow">HALAMAN PERMAINAN</div>
+        <h2 style="font-size:1.4rem; margin-bottom:4px;">Pecahkan Semua Balon!</h2>
+        <p class="hint-text">Ketuk tiap balon untuk mengungkap pesan rahasia 🎈</p>
+        <div class="balloon-field" id="balloonField"></div>
+        <div class="secret-box" id="secretBox"></div>
+        <div class="game-progress" id="gameProgress"></div>
+      </div>
+    </section>
+
+    <!-- PAGE 6: WISH FORM -->
+    <section class="page" data-page="5">
+      <div class="page-content">
+        <div class="eyebrow">HALAMAN HARAPAN</div>
+        <h2 style="font-size:1.4rem; margin-bottom:6px;">Tulis Satu Harapan / Doa</h2>
+        <p class="hint-text" style="margin-bottom:12px;">Boleh doa buat diri sendiri, atau harapan buat tahun ini ✍️</p>
+        <div class="wish-form">
+          <textarea id="wishInput" placeholder="Semoga tahun ini aku lebih..."></textarea><br><br>
+          <button class="btn" id="wishSubmit">Kirim Harapan 🌟</button>
+          <div class="form-msg" id="wishMsg"></div>
+        </div>
+        <div class="notes-wall" id="notesWall"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="nav-bar" id="navBar"></div>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
